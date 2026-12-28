@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Gamepad demo</title>
+<meta name="description" content="Read a wireless gamepad (X/D mode switch, small USB receiver) in the browser with the Gamepad API or WebHID, and fly with it: pitch, roll, rudder or brakes, look around, trim, flaps, gear and lights. Works with a pretend pad too.">
+<link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Gamepad <small>demo</small></h1>
+  <div class="row" id="connectBox">
+    <button type="button" id="connectHid" title="D mode only: pick the pad in the browser's window (WebHID, Chrome or Edge). Do it again for another pad.">Connect (WebHID)</button>
+    <button type="button" id="addPretend" title="Add a pretend pad (up to three pads in all)">Add pretend pad</button>
+    <button type="button" id="removePretend" title="Remove the pretend pad shown below">Remove pretend pad</button>
+  </div>
+  <span id="status" class="status">Starting.</span>
+  <a class="src" href="https://git.lewismoten.com/lewismoten/avioweave-gamepad">Source and documentation</a>
+</header>
+<p class="intro">A <b>gamepad</b> is a hand-held game controller: two thumb sticks, two triggers, a D-pad and buttons. Real pads appear by themselves (press a button on the pad); a pretend pad works with no hardware: click and drag on the drawing.</p>
+<p id="noHid" class="note" hidden>This browser has no WebHID, so "Connect (WebHID)" is off. Real pads can still be read through the Gamepad API: press a button on the pad.</p>
+
+<main class="stage">
+  <div class="col">
+    <section class="card padcard">
+      <div class="row tabs" id="tabs" role="tablist" aria-label="Pads"></div>
+      <div id="picHost" class="pichost"></div>
+      <div class="modebox">
+        <p class="modeline"><span id="modeBadge" class="badge">-</span> <b id="modeTitle">No pad yet</b> <span id="modeIds" class="ids"></span></p>
+        <p id="modeText" class="small"></p>
+        <p id="modeHint" class="hint warn" hidden></p>
+      </div>
+      <div class="row" id="pretendRow">
+        <span class="hint">Pretend switch</span>
+        <div class="seg" role="group" aria-label="Pretend X/D switch">
+          <button type="button" id="pretendX" data-mode="X">X</button><button type="button" id="pretendD" data-mode="D">D</button>
+        </div>
+      </div>
+      <div class="row actions">
+        <button type="button" id="ask" title="Print everything the browser says about this pad">Ask the device</button>
+        <button type="button" id="rumble" title="Buzz both motors for half a second (where the browser supports it)">Rumble test</button>
+        <button type="button" id="experiment" title="D mode over WebHID only: try the guessed rumble report and log what happened">Experiment</button>
+        <button type="button" id="calibrate" title="Teach the page where your sticks rest and how far they reach">Calibrate</button>
+        <span id="calStep" class="hint"></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card flightcard">
+      <canvas id="flight" width="300" height="168" aria-label="Flight view: horizon, rudder marker, brake bars, look ring"></canvas>
+      <dl class="readout" id="readout"></dl>
+    </section>
+
+    <section class="card mapcard">
+      <div class="row">
+        <label class="hint" for="profile">Profile</label>
+        <select id="profile"></select>
+        <label class="hint" for="triggers">Triggers</label>
+        <select id="triggers"><option value="rudder">rudder</option><option value="brakes">left / right brakes</option></select>
+        <button type="button" id="saveAs" title="Save the current mapping under a new name">Save as</button>
+        <button type="button" id="deleteProfile" title="Delete this saved profile">Delete</button>
+        <span id="teachState" class="hint"></span>
+      </div>
+      <div class="maptable"><table id="mapTable"><tbody></tbody></table></div>
+    </section>
+
+    <section class="card dock">
+      <div class="row tabs" role="tablist" aria-label="Output">
+        <button type="button" class="tab" data-pane="log" aria-selected="true">Raw log</button>
+        <button type="button" class="tab" data-pane="ask">Ask the device</button>
+        <button type="button" class="tab" data-pane="legend">Legend</button>
+        <button type="button" id="copy" class="right" title="Copy what this panel shows">Copy</button>
+        <button type="button" id="clearLog" title="Empty the log">Clear</button>
+      </div>
+      <pre id="pane-log" class="pane"></pre>
+      <pre id="pane-ask" class="pane" hidden>Press "Ask the device".</pre>
+      <div id="pane-legend" class="pane legend" hidden></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="demo/main.js"></script>
+</body>
+</html>

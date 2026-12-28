@@ -1,0 +1,33 @@
+{
+  "name": "@lewismoten/avioweave-gamepad",
+  "version": "0.1.0",
+  "description": "AvioWeave Gamepad. Part of the AvioWeave family of browser-based flight simulator peripherals.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "avioweave",
+    "gamepad",
+    "webhid",
+    "gamepad-api",
+    "flight-simulator",
+    "rumble",
+    "javascript"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@git.lewismoten.com/lewismoten/avioweave-gamepad.git"
+  }
+}
