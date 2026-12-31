@@ -28,6 +28,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@git.lewismoten.com/lewismoten/avioweave-gamepad.git"
+    "url": "git+https://github.com/avioweave/gamepad.git"
   }
 }
