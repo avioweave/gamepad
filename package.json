@@ -1,5 +1,5 @@
 {
-  "name": "@lewismoten/avioweave-gamepad",
+  "name": "@avioweave/gamepad",
   "version": "0.1.0",
   "description": "AvioWeave Gamepad. Part of the AvioWeave family of browser-based flight simulator peripherals.",
   "type": "module",
@@ -29,5 +29,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avioweave/gamepad.git"
-  }
+  },
+  "homepage": "https://avioweave.github.io/gamepad/"
 }

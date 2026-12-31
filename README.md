@@ -149,7 +149,7 @@ A short checklist for the first session with a receiver (macOS, Chrome, receiver
 ## Using the library
 
 ```js
-import { Pads, createFlightControls, createProfileStore } from '@lewismoten/avioweave-gamepad';
+import { Pads, createFlightControls, createProfileStore } from '@avioweave/gamepad';
 
 const store = createProfileStore();                          // saved profiles and calibrations (localStorage)
 const pads = new Pads({ calibrationFor: (slot) => store.calibration(slot) });
@@ -191,7 +191,7 @@ button order and Chromium's axis placement instead.
 ### Mode detection
 
 ```js
-import { detectMode, parseGamepadId } from '@lewismoten/avioweave-gamepad';
+import { detectMode, parseGamepadId } from '@avioweave/gamepad';
 detectMode(gamepad)     // { mode: 'X' | 'D' | 'xinput-unknown' | null, title, text, switchHelp, ids: '046d:c219', ... }
 parseGamepadId('Wireless pad (STANDARD GAMEPAD Vendor: 046d Product: c219)')   // { vendorId, productId, name, xinput }
 ```

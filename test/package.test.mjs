@@ -12,7 +12,7 @@ const BRANDS = /logi|f710|f510|f310|rumblepad|xbox|microsoft|playstation|sony/i;
 test('package.json version equals src/index.js VERSION', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.version, VERSION);
-  assert.equal(pkg.name, '@lewismoten/avioweave-gamepad');
+  assert.equal(pkg.name, '@avioweave/gamepad');
   assert.equal(pkg.license, 'MIT');
 });
 
